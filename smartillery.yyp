@@ -33,7 +33,9 @@
     {"$GMFolder":"","%Name":"Tile Sets","folderPath":"folders/Tile Sets.yy","name":"Tile Sets","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Timelines","folderPath":"folders/Timelines.yy","name":"Timelines","resourceType":"GMFolder","resourceVersion":"2.0",},
   ],
-  "IncludedFiles":[],
+  "IncludedFiles":[
+    {"$GMIncludedFile":"","%Name":"remote_play_input.dll","CopyToMask":-1,"filePath":"datafiles","name":"remote_play_input.dll","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+  ],
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
@@ -149,6 +151,7 @@
     {"id":{"name":"scr_equations","path":"scripts/scr_equations/scr_equations.yy",},},
     {"id":{"name":"scr_events","path":"scripts/scr_events/scr_events.yy",},},
     {"id":{"name":"scr_particles","path":"scripts/scr_particles/scr_particles.yy",},},
+    {"id":{"name":"scr_remote_play_input","path":"scripts/scr_remote_play_input/scr_remote_play_input.yy",},},
     {"id":{"name":"scr_steam_utilities","path":"scripts/scr_steam_utilities/scr_steam_utilities.yy",},},
     {"id":{"name":"scr_test_setup","path":"scripts/scr_test_setup/scr_test_setup.yy",},},
     {"id":{"name":"scr_tutorial_helpers","path":"scripts/scr_tutorial_helpers/scr_tutorial_helpers.yy",},},

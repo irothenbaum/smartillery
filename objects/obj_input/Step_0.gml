@@ -40,6 +40,40 @@ if (is_controlled) {
 			message = string(guess_numeric)
 		}
 
+	} else if (device_is_remote(device_index)) {
+		// ── Remote Play guest keyboard (see scr_remote_play_input) ─────
+		// replays this frame's key presses in order, so a fast "4", "2", Enter lands as "42" submitted
+		var _events = remote_key_events_for(device_index)
+		var _max_length = global.is_math_mode ? 4 : global.max_word_length + 1
+		var _typed = false
+		for (var _i = 0; _i < array_length(_events); _i++) {
+			var _ev = _events[_i]
+			var _sc = _ev.scancode
+			if (_sc == RPI_SCANCODE_RETURN || _sc == RPI_SCANCODE_KEYPAD_ENTER || _sc == RPI_SCANCODE_SPACE) {
+				if (string_length(message) > 0) {
+					_game_controller.handle_submit_code(message, owner_player_id)
+					last_guess = message
+					guess_numeric = 0
+					message = ""
+				}
+			} else if (_sc == RPI_SCANCODE_BACKSPACE) {
+				message = string_copy(message, 1, string_length(message) - 1)
+			} else if (string_length(message) < _max_length) {
+				// math mode takes digits only (the ultimate code is "000"); word mode takes letters
+				var _ch = global.is_math_mode
+					? remote_event_digit(_ev)
+					: string_lower(string_letters(_ev.char > 0 ? chr(_ev.char) : ""))
+				if (_ch != "") {
+					message += _ch
+					_typed = true
+				}
+			}
+		}
+
+		if (_typed && !is_undefined(shake_start)) {
+			alarm[0] = 1
+		}
+
 	} else {
 		// ── Keyboard input ─────────────────────────────────────────────
 		if (keyboard_check_pressed(vk_enter) or keyboard_check_pressed(vk_space)) {

@@ -112,7 +112,7 @@ global.game_start_delay = 3 // in seconds after a play room starts before the fi
 
 // multiplayer stuff
 global.active_player_ids = []   // ordered slot list, populated before entering any game room
-global.player_device_map = {}   // player_id -> device_index (-1 = keyboard, 0+ = gamepad)
+global.player_device_map = {}   // player_id -> device_index (-1 = keyboard, 0+ = gamepad, <= -2 = Remote Play guest keyboard, see scr_remote_play_input)
 global.is_solo = false
 global.is_coop = false
 global.is_training = false

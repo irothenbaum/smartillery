@@ -1,6 +1,7 @@
 message = "";
 
-// device_index: -1 = keyboard, 0+ = gamepad device number (set by obj_game_controller at creation)
+// device_index: -1 = keyboard, 0+ = gamepad device number, <= -2 = Remote Play guest keyboard
+// (see scr_remote_play_input; set by obj_game_controller at creation)
 if (is_undefined(device_index)) {
 	device_index = global.player_device_map[$ owner_player_id] ?? -1
 }

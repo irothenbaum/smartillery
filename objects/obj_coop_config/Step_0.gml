@@ -22,3 +22,10 @@ for (var _d = 0; _d < 4; _d++) {
 		try_join_with_device(_d)
 	}
 }
+
+// Any key from a Remote Play guest's keyboard claims the next open slot for that guest
+// (their keys never reach keyboard_check_*, so this can't start or cancel the game for the host)
+var _sessions = remote_sessions_with_key_presses()
+for (var _i = 0; _i < array_length(_sessions); _i++) {
+	try_join_with_device(remote_device_from_session(_sessions[_i]))
+}

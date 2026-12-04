@@ -14,7 +14,12 @@ for (var _i = 0; _i < global.max_players; _i++) {
 		var _pid = global.active_player_ids[_i]
 		var _device = global.player_device_map[$ _pid]
 		var _name = _i == 0 ? "Player 1 (You)" : ("Player " + string(_i + 1))
-		var _input = _device == -1 ? "[Keyboard]" : ("[Gamepad " + string(_device + 1) + "]")
+		var _input = "[Gamepad " + string(_device + 1) + "]"
+		if (_device == DEVICE_KEYBOARD) {
+			_input = "[Keyboard]"
+		} else if (device_is_remote(_device)) {
+			_input = "[" + remote_device_display_name(_device) + "]"
+		}
 		draw_text_with_alignment(global.xcenter, _slot_y, _name + "  " + _input)
 	} else {
 		draw_set_alpha(0.45)

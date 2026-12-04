@@ -8,3 +8,6 @@
   3.1 This will add a new top-level directory in GameMaker called "Steamworks"
 4. Open the Steamworks Extension in Steamworks directory
   4.1 Set the Application ID to 3420850 and ensure the path to the SDK matches step 1.1
+5. Build the Remote Play per-guest keyboard DLL (needs Visual Studio 2022 or its Build Tools, with the "Desktop development with C++" workload)
+  5.1 Run native\remote_play_input\build.bat (set STEAMWORKS_SDK first if the SDK from step 1.1 is not at %USERPROFILE%\SteamworksSDK\sdk)
+  5.2 It writes datafiles\remote_play_input.dll, which ships as an Included File. Commit it so other machines do not need to rebuild

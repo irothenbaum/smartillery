@@ -16,6 +16,10 @@ if (device_index >= 0) {
 	if (gamepad_button_check_pressed(device_index, gp_padl))  { cycle(-1) }
 	if (gamepad_button_check_pressed(device_index, gp_padr))  { cycle(1) }
 	if (gamepad_button_check_pressed(device_index, gp_face1)) { confirm_selection() }
+} else if (device_is_remote(device_index)) {
+	if (remote_key_pressed(device_index, [RPI_SCANCODE_LEFT]))  { cycle(-1) }
+	if (remote_key_pressed(device_index, [RPI_SCANCODE_RIGHT])) { cycle(1) }
+	if (remote_key_pressed(device_index, [RPI_SCANCODE_RETURN, RPI_SCANCODE_KEYPAD_ENTER])) { confirm_selection() }
 } else {
 	if (keyboard_check_pressed(vk_left))  { cycle(-1) }
 	if (keyboard_check_pressed(vk_right)) { cycle(1) }
