@@ -157,19 +157,24 @@ var _wrapped_desc = word_wrap(_desc.description, _card_inner_w)
 draw_text_with_alignment(_text_x, _desc_y, _wrapped_desc, ALIGN_LEFT)
 
 // ── Status / hint ─────────────────────────────────────────────
+// two lines, bottom-anchored: the monospace font is too wide to fit both controls on one line of a card
 draw_set_font(fnt_base)
-var _hint_y = _card_bottom - 28
+var _hint_line_h = string_height("A") * 1.1
+var _hint_y      = _card_bottom - 28 - _hint_line_h
+var _is_pad      = device_index >= 0
 if (is_locked) {
 	draw_set_color(_color)
 	draw_text_with_alignment(_text_x, _hint_y, "READY", ALIGN_LEFT)
+	draw_set_color(c_dkgray)
+	draw_text_with_alignment(_text_x, _hint_y + _hint_line_h, _is_pad ? "[B]  Unready" : "[Bksp]  Unready", ALIGN_LEFT)
 } else if (_taken) {
 	draw_set_color(c_red)
-	draw_text_with_alignment(_text_x, _hint_y, "TAKEN — keep cycling", ALIGN_LEFT)
+	draw_text_with_alignment(_text_x, _hint_y, "TAKEN —\nkeep cycling", ALIGN_LEFT)
 } else {
 	draw_set_color(c_dkgray)
-	var _hint = device_index >= 0
-		? "[D-Pad]  Cycle     [A]  Confirm"
-		: "[< >]  Cycle     [Enter]  Confirm"
+	var _hint = _is_pad
+		? "[D-Pad]  Cycle\n[A]  Confirm"
+		: "[< >]  Cycle\n[Enter]  Confirm"
 	draw_text_with_alignment(_text_x, _hint_y, _hint, ALIGN_LEFT)
 }
 

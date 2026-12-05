@@ -298,7 +298,30 @@ function get_draw_equation_position(_string, _x, _y, _offset_override = undefine
 	// TODO: may need to revist this with more player Inputs on HUD
 	// make sure we never draw the equation ontop of the HUD elements
 	_actual_position.y = max(70, _actual_position.y) // this 70 is basically the HUD height
-		
+
+	// the HUD draws in Draw GUI, over everything in Draw, so an equation box under a player's input or ult icon gets
+	// hidden. Push it off any it overlaps, toward the room's vertical center (inputs sit along the top and, with 3-4
+	// co-op players, the bottom edge). Box size matches instance_draw_equation's padding
+	var _half_w = _string_width / 2 + 12
+	var _half_h = _string_height / 2 + 2
+	var _occluders = array_concat(get_array_of_instances(obj_input), get_array_of_instances(obj_hud_ultimate_icon))
+	for (var _i = 0; _i < array_length(_occluders); _i++) {
+		var _hud_bounds = _occluders[_i].my_bounds
+		if (is_undefined(_hud_bounds)) {
+			continue
+		}
+		var _overlaps =
+			_actual_position.x + _half_w > _hud_bounds.x0 - global.margin_xs &&
+			_actual_position.x - _half_w < _hud_bounds.x1 + global.margin_xs &&
+			_actual_position.y + _half_h > _hud_bounds.y0 - global.margin_xs &&
+			_actual_position.y - _half_h < _hud_bounds.y1 + global.margin_xs
+		if (_overlaps) {
+			_actual_position.y = _hud_bounds.ycenter < global.ycenter
+				? _hud_bounds.y1 + global.margin_xs + _half_h
+				: _hud_bounds.y0 - global.margin_xs - _half_h
+		}
+	}
+
 	// we check again here because we need _actual_position in its final state.
 	if (_is_out_of_bounds) {
 		var _direction_from_equation_to_enemy = point_direction(_actual_position.x, _actual_position.y, x, y) 

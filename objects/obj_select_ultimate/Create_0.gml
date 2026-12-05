@@ -88,6 +88,16 @@ function confirm_selection() {
 	_check_all_locked()
 }
 
+// takes back a confirmed pick so the player can keep cycling -- not once every card has locked and the room is
+// already fading out to the game
+function unconfirm_selection() {
+	if (!is_locked || is_room_transitioning()) {
+		return
+	}
+	is_locked = false
+	set_player_ultimate(owner_player_id, undefined)
+}
+
 function _check_all_locked() {
 	var _cards = get_array_of_instances(obj_select_ultimate)
 	for (var _i = 0; _i < array_length(_cards); _i++) {

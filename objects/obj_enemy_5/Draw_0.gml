@@ -22,8 +22,10 @@ if (spawn_phase >= total_spawn_phases) {
 		shader_set(sh_octagon_fill)
 		shader_set_uniform_f_array(_u_color, attack_color_arr)
 		shader_set_uniform_f(_u_sections, _sections_filled)
-		// Convert image_angle to radians and offset by half a section so first section is centered on facing direction
-		shader_set_uniform_f(_u_rotation, degtorad(image_angle) + (pi / 16))
+		// the shader measures angles in the sprite's own texture space, which already turns with image_angle -- so no
+		// image_angle here (adding it rotated the pies a second time, off the art's slices). The art's spokes sit at
+		// 22.5 + 45k degrees, so start half a section (pi/8) before the facing direction (+x): slice 1 is centered on it
+		shader_set_uniform_f(_u_rotation, -pi / 8)
 		// Pass UV bounds: left, top, right, bottom
 		shader_set_uniform_f(_u_uvs, _uvs[0], _uvs[1], _uvs[2], _uvs[3])
 		draw_sprite_ext(sprite_index, image_index, x, y, image_xscale, image_yscale, image_angle, c_white, image_alpha)

@@ -10,7 +10,21 @@ if (owner_player_id == 0 && keyboard_check_pressed(vk_escape)) {
 	exit
 }
 
-if (is_locked) exit
+// once locked, the only thing a card listens for is its own "unready" key, which hands the pick back
+if (is_locked) {
+	var _unready = false
+	if (device_index >= 0) {
+		_unready = gamepad_button_check_pressed(device_index, gp_face2)
+	} else if (device_is_remote(device_index)) {
+		_unready = remote_key_pressed(device_index, [RPI_SCANCODE_BACKSPACE])
+	} else {
+		_unready = keyboard_check_pressed(vk_backspace)
+	}
+	if (_unready) {
+		unconfirm_selection()
+	}
+	exit
+}
 
 if (device_index >= 0) {
 	if (gamepad_button_check_pressed(device_index, gp_padl))  { cycle(-1) }

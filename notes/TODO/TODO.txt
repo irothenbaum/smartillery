@@ -1,5 +1,10 @@
-In the middle of:
+Ideas:
 - Enabled turrets should pop off everytime an AirStrike lands (right? think about it more?)
+- Some enemies must be targeted by a specific user or pair of users, like both users might have to hit it. 
+  - Or have to hit it in a certain sequence or something like that. 
+- rings is OP
+- It should be clearer who is getting the kills, especially before you're on streak, where you can't see the beam color. 
+- In co-op mode, we should track relative points earned so that players can compete against each other if they so choose. 
 
 ------------------------------------------------------------
 BEFORE ALPHA RELEASE:
