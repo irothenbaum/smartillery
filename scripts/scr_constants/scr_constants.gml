@@ -161,7 +161,7 @@ global.smallest_word_length = 5;
 global.operations_order = ["+", "-", "x", "/", "^", "^"]
 global.max_math_difficulty = array_length(global.operations_order)
 global.min_word_length = 4
-global.max_word_length = 11
+global.max_word_length = 12
 // the max word length grows by one letter every this many waves (5 letters on wave 3, 6 on wave 6, ...), like the
 // enemy unlocks' 4-wave rhythm in obj_value_based_enemy_controller
 global.word_length_wave_step = 3
