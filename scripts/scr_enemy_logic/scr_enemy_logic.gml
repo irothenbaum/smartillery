@@ -179,6 +179,11 @@ function instance_draw_equation(_e) {
 		var _is_launch_code = object_is_ancestor(object_index, obj_bonus_item_parent)
 		draw_set_composite_color(_is_launch_code ? new CompositeColor(c_white, 1) : new CompositeColor(c_black, 0.6))
 		draw_rectangle(_box_bounds.x0, _box_bounds.y0, _box_bounds.x1, _box_bounds.y1, false)
+		// enemy equations' dark boxes get a faint white border (launch codes' white boxes don't need one)
+		if (!_is_launch_code) {
+			draw_set_composite_color(new CompositeColor(c_white, 0.5))
+			draw_rectangle(_box_bounds.x0, _box_bounds.y0, _box_bounds.x1, _box_bounds.y1, true)
+		}
 		draw_set_composite_color(new CompositeColor(_is_launch_code ? c_black : c_white, 1))
 		// draw again so it's on top
 		draw_text_with_alignment(draw_equation_position.x, draw_equation_position.y, _string, ALIGN_CENTER);
@@ -324,7 +329,11 @@ function get_draw_equation_position(_string, _x, _y, _offset_override = undefine
 
 	// we check again here because we need _actual_position in its final state.
 	if (_is_out_of_bounds) {
-		var _direction_from_equation_to_enemy = point_direction(_actual_position.x, _actual_position.y, x, y) 
+		var _direction_from_equation_to_enemy = point_direction(_actual_position.x, _actual_position.y, x, y)
+		// the chevron sits outside the equation's box: don't let it write depth, or obj_equations_renderer's depth
+		// test would cut a chevron-shaped hole in any farther equation it overlaps
+		var _zwrite_was_enabled = gpu_get_zwriteenable()
+		gpu_set_zwriteenable(false)
 		draw_sprite_ext(
 			spr_chevron, 
 			0, 
@@ -333,11 +342,12 @@ function get_draw_equation_position(_string, _x, _y, _offset_override = undefine
 			0.07, 
 			0.07, 
 			_direction_from_equation_to_enemy, 
-			c_white, 
+			c_white,
 			1
 		)
+		gpu_set_zwriteenable(_zwrite_was_enabled)
 	}
-		
+
 	return [_actual_position, _target_position]
 }
 

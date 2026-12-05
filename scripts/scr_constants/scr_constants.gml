@@ -107,7 +107,7 @@ global.play_time_ms = 0
 global.paused = false
 global.game_seed = randomize()
 global.game_seed_text = string(global.game_seed) // what the menu's Seed box shows (see set_game_seed)
-global.starting_wave = 0 // 0 is default
+global.starting_wave = 10 // 0 is default
 global.game_start_delay = 3 // in seconds after a play room starts before the first wave (and its banner) begins
 
 // multiplayer stuff
