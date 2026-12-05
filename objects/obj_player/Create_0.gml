@@ -155,7 +155,12 @@ function execute_hit_target() {
 	}
 	
 	recoil_amount = max_recoil_amount
-	
+
+	// brightness ripple out along the background rings
+	with (obj_background) {
+		add_fire_ripple()
+	}
+
 	if (_is_bonus_item) {
 		handle_enemy_hit(_target, _player_who_shot_id, 1, {from_player_shot: false, triggers_leech: false})
 	} else {

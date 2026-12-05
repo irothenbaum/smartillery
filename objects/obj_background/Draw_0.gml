@@ -15,6 +15,7 @@ if (!is_undefined(last_player_health) && _player_health > last_player_health) {
 }
 last_player_health = _player_health
 update_heal_flash()
+update_fire_ripples()
 var _ring_enemy_counts = array_create(global.bg_number_of_circles, 0)
 with (obj_enemy_parent) {
 	var _ring_number = get_ring_from_distance(point_distance(x, y, global.xcenter, global.ycenter))
@@ -69,7 +70,8 @@ for(var _i = 0; _i < global.bg_number_of_circles; _i++) {
 	var _color = make_color_hsv(drawn_ring_hue[_i], drawn_ring_saturation[_i], drawn_ring_lumosity[_i]);
 	*/
 	
-	draw_set_composite_color(drawn_ring_color[_i])
+	// fire ripple goes on top of the lerped color so it stays crisp instead of being smoothed out
+	draw_set_composite_color(apply_fire_ripple(drawn_ring_color[_i], get_fire_ripple_amount(_i)))
 	draw_set_circle_precision(circle_precision[_i])
 	draw_circle(x, y, ring_radius[_i], false)
 	

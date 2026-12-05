@@ -23,3 +23,7 @@ output/
 
 # Keep Steam configuration files
 !steam_appid.txt
+
+# GameMaker font regeneration backups
+*.old.png
+*.old.yy

@@ -325,7 +325,23 @@ function word_wrap(_text, _max_width) {
 	return _wrapped
 }
 
+/**
+ * Major Mono Display's glyphs sit low in their line box (there's more empty space above the caps than below), so text
+ * centered on its line box reads low. This is how far to draw each font up so the ink is centered on its bounds.
+ * Measured from each font's generated texture (cap top/bottom vs glyph cell); halves don't help either way, so they round to 0.
+ * @param {Asset.GMFont} _font
+ * @returns {Real}
+ */
+function get_font_ink_y_offset(_font) {
+	switch (_font) {
+		case fnt_title: return 2 // ink 7..29 in a 34px cell
+		case fnt_large: return 1 // ink 5..19 in a 23px cell
+		default: return 0
+	}
+}
+
 function draw_text_with_alignment(_x, _y, _text, _align = ALIGN_LEFT, _line_height = 1.1, _trail_run = false) {
+	var _ink_y_offset = get_font_ink_y_offset(draw_get_font())
 	var _lines = string_split(_text, "\n")
 	var _final_bounds = {
 		x0: _x,
@@ -374,7 +390,8 @@ function draw_text_with_alignment(_x, _y, _text, _align = ALIGN_LEFT, _line_heig
 		_line_bounds.y1 = _line_bounds.y0 + _str_height
 	
 		if (!_trail_run) {
-			draw_text(_line_bounds.x0, _line_bounds.y0, _line_text);
+			// bounds stay on the line box; only the ink moves so it's centered in them
+			draw_text(_line_bounds.x0, _line_bounds.y0 - _ink_y_offset, _line_text);
 		}
 		_y += _str_height * _line_height
 		

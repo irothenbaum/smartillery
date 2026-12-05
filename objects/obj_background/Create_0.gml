@@ -34,6 +34,83 @@ function update_heal_flash() {
 	}
 }
 
+// when the player fires, a subtle brightness ripple rolls out from the center ring. as the front reaches each ring,
+// that ring quickly brightens then slowly dims, and each ring out peaks at fire_ripple_falloff of the one inside it.
+// each shot adds its own ripple so rapid fire (e.g. the assist ult) stacks
+fire_ripple_brightness = 0.2 // how much white is blended into the center ring at its peak
+fire_ripple_falloff = 0.66 // each ring's peak relative to the ring inside it
+fire_ripple_rings = 6 // how many rings (counting the center) the ripple lights
+fire_ripple_speed = 30 // how fast the front moves out, in rings per second
+fire_ripple_fade_in = 0.05 // in seconds, for a ring to reach its peak once the front arrives
+fire_ripple_fade_out = 0.2 // in seconds, for a ring to dim back down from its peak
+fire_ripple_fade_out_power = 5 // dim curve: drops sharply then tails off. 5 = easeOutQuint, higher = steeper
+fire_ripple_saturation_scale = 1 // saturation boost relative to the brightness boost (0 = brightness only)
+fire_ripple_max_brightness = 0.5 // cap on stacked ripples
+fire_ripples = [] // seconds since each ripple started
+
+function add_fire_ripple() {
+	array_push(fire_ripples, 0)
+}
+
+function update_fire_ripples() {
+	if (global.paused) {
+		return
+	}
+	// the outermost lit ring is done once the front has passed it and it has fully dimmed
+	var _lifetime = (fire_ripple_rings - 1) / fire_ripple_speed + fire_ripple_fade_in + fire_ripple_fade_out
+	for (var _r = array_length(fire_ripples) - 1; _r >= 0; _r--) {
+		fire_ripples[_r] += step_seconds()
+		if (fire_ripples[_r] > _lifetime) {
+			array_delete(fire_ripples, _r, 1)
+		}
+	}
+}
+
+/**
+ * @param {Real} _i -- ring index (0 = outermost)
+ * @returns {Real} [0, fire_ripple_max_brightness] how much white to blend into the ring from all active ripples
+ */
+function get_fire_ripple_amount(_i) {
+	var _rings_from_center = global.bg_number_of_circles - 1 - _i
+	if (_rings_from_center >= fire_ripple_rings) {
+		return 0
+	}
+	var _peak = fire_ripple_brightness * power(fire_ripple_falloff, _rings_from_center)
+	var _arrives_at = _rings_from_center / fire_ripple_speed
+	var _total = 0
+	for (var _r = 0; _r < array_length(fire_ripples); _r++) {
+		var _t = fire_ripples[_r] - _arrives_at
+		if (_t <= 0) {
+			continue
+		}
+		if (_t < fire_ripple_fade_in) {
+			_total += _peak * (_t / fire_ripple_fade_in)
+		} else {
+			// 1 - easeOut(progress) == (1 - progress)^power
+			var _remaining = max(0, 1 - (_t - fire_ripple_fade_in) / fire_ripple_fade_out)
+			_total += _peak * power(_remaining, fire_ripple_fade_out_power)
+		}
+	}
+	return min(_total, fire_ripple_max_brightness)
+}
+
+/**
+ * Brightens and saturates a ring color by a fire ripple amount (see get_fire_ripple_amount)
+ * @param {Struct.CompositeColor} _color
+ * @param {Real} _amount
+ * @returns {Struct.CompositeColor}
+ */
+function apply_fire_ripple(_color, _amount) {
+	if (_amount <= 0) {
+		return _color
+	}
+	var _c = _color.c
+	// value goes up by _amount of full brightness; saturation scales up, so black/grey rings stay neutral instead of picking up a hue
+	var _value = min(255, color_get_value(_c) + _amount * 255)
+	var _saturation = min(255, color_get_saturation(_c) * (1 + _amount * fire_ripple_saturation_scale))
+	return new CompositeColor(make_color_hsv(color_get_hue(_c), _saturation, _value), _color.o)
+}
+
 // sections of the active-ultimates ring (see draw_active_ultimates_ring), animated as ultimates start and end
 ult_ring_sections = new AnimatedSections()
 

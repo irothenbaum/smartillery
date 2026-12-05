@@ -22,7 +22,7 @@ my_bounds = new Bounds(
 	_bounds.x0 - global.margin_sm,
 	_bounds.y0 - global.margin_xs,
 	_bounds.x1 + global.margin_sm,
-	_bounds.y1 // margin intentionally omitted for alignment
+	_bounds.y1 + global.margin_xs
 )
 
 // we change the box color if we're on streak
