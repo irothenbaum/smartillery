@@ -35,8 +35,8 @@
 
 #macro TAU (2 * pi)
 
-#macro TYPING_WORLD_COLOR #85c418
-#macro TYPING_BACKGROUND_COLOR #111a03
+#macro TYPING_WORLD_COLOR #c48818
+#macro TYPING_BACKGROUND_COLOR #1a1303
 #macro MATH_WORLD_COLOR #c418c4
 #macro MATH_BACKGROUND_COLOR #1a031a
 
@@ -157,10 +157,14 @@ global.ultimate_code = "000"
 global.max_health = 100
 global.starting_max_answer = 10
 global.wave_difficulty_step = 5;
+global.smallest_word_length = 5;
 global.operations_order = ["+", "-", "x", "/", "^", "^"]
 global.max_math_difficulty = array_length(global.operations_order)
 global.min_word_length = 4
 global.max_word_length = 11
+// the max word length grows by one letter every this many waves (5 letters on wave 3, 6 on wave 6, ...), like the
+// enemy unlocks' 4-wave rhythm in obj_value_based_enemy_controller
+global.word_length_wave_step = 3
 global.directional_hint_bounds = new Bounds(
 	40,
 	40,
@@ -168,13 +172,13 @@ global.directional_hint_bounds = new Bounds(
 	global.room_height - 40
 )
 
-// enemy damage & points
+// enemy damage values
 global.damage_enemy_1_collision = 30
-global.damage_enemy_2_shot = 20
-global.damage_enemy_3_collision = 40
-global.damage_enemy_4_collision = 50
-global.damage_enemy_4_fragment_collision = 15
-global.damage_enemy_5_missile_collision = 40
+global.damage_enemy_2_shot = 15
+global.damage_enemy_3_collision = 20
+global.damage_enemy_4_collision = 35
+global.damage_enemy_4_fragment_collision = 25
+global.damage_enemy_5_missile_collision = 20
 
 // when the player takes damage, a burst clears all enemies within this many rings of the player
 // keep this below enemy 2's firing ring (5, see obj_enemy_2 fire_distance) so the burst doesn't reach parked shooters
@@ -204,6 +208,7 @@ global.stationary_turret_lifetime_refund = 0.1 // fraction of its total lifetime
 global.stationary_turret_duration = 20 // seconds before the turret disappears
 global.health_item_amount = 25
 
+// enemy point values
 global.points_map = ds_map_create()
 ds_map_add(global.points_map, obj_enemy_1, 10)
 ds_map_add(global.points_map, obj_enemy_2, 20)
@@ -216,12 +221,12 @@ ds_map_add(global.points_map, obj_enemy_5_missile, 5)
 // the higher this number is, the easier the equations are
 global.targetable_difficulty_multiplier = ds_map_create()
 ds_map_add(global.targetable_difficulty_multiplier, obj_enemy_1, 1)
-ds_map_add(global.targetable_difficulty_multiplier, obj_enemy_2, 3)
-ds_map_add(global.targetable_difficulty_multiplier, obj_enemy_3, 5)
-ds_map_add(global.targetable_difficulty_multiplier, obj_enemy_4, 2)
-ds_map_add(global.targetable_difficulty_multiplier, obj_enemy_4_fragment, 1)
-ds_map_add(global.targetable_difficulty_multiplier, obj_enemy_5, 2)
-ds_map_add(global.targetable_difficulty_multiplier, obj_enemy_5_missile, 5)
+ds_map_add(global.targetable_difficulty_multiplier, obj_enemy_2, 1.5)
+ds_map_add(global.targetable_difficulty_multiplier, obj_enemy_3, 2)
+ds_map_add(global.targetable_difficulty_multiplier, obj_enemy_4, 1.5)
+ds_map_add(global.targetable_difficulty_multiplier, obj_enemy_4_fragment, 2)
+ds_map_add(global.targetable_difficulty_multiplier, obj_enemy_5, 1)
+ds_map_add(global.targetable_difficulty_multiplier, obj_enemy_5_missile, 3)
 ds_map_add(global.targetable_difficulty_multiplier, obj_training_target, 1)
 // every power item type shares the same difficulty
 global.power_item_objects = [obj_power_item_shield, obj_power_item_turret, obj_power_item_health, obj_power_item_points, obj_power_item_level_up]

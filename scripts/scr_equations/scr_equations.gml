@@ -98,6 +98,9 @@ function generate_equation(_answer, _max, _difficulty = 0, _newest_operation_wei
 
 // how many waves a newly unlocked math operation takes to become as common as the others
 #macro OPERATION_EASE_IN_WAVES 4
+// how many waves a newly unlocked word length takes to become as common as the shorter ones. Keep it at or below
+// global.word_length_wave_step so a length reaches full odds before the next one unlocks
+#macro WORD_LENGTH_EASE_IN_WAVES 3
 
 function generate_answer(_max) {
 	return irandom(_max - 1) + 1;
@@ -129,12 +132,25 @@ function generate_equation_and_answer(_wave, _max_multiplier = 1) {
 }
 
 function get_max_word_length_from_wave(_wave) {
-	return min(global.max_word_length, global.min_word_length + floor(_wave / global.wave_difficulty_step))
+	return min(global.max_word_length, global.min_word_length + floor(_wave / global.word_length_wave_step))
 }
 
 function generate_text_and_answer(_wave) {
 	var _max_word_length = get_max_word_length_from_wave(_wave)
-	var _text = select_word_of_length(irandom_range(global.min_word_length, _max_word_length))
+
+	// ease the newest length in, like operations do: it grows to equal footing with the shorter lengths over
+	// WORD_LENGTH_EASE_IN_WAVES waves, starting the wave it unlocks (with 3: 33%, 67%, then 100%). Once the max
+	// is capped, enough waves have passed that its weight is simply 1
+	var _newest_weight = 1
+	if (_max_word_length > global.min_word_length) {
+		var _unlock_wave = (_max_word_length - global.min_word_length) * global.word_length_wave_step
+		_newest_weight = min(1, (_wave - _unlock_wave + 1) / WORD_LENGTH_EASE_IN_WAVES)
+	}
+
+	// weighted roll: each length below the max fills one unit of the range, the newest fills the last partial unit
+	var _roll = random((_max_word_length - global.min_word_length) + _newest_weight)
+	var _length = min(_max_word_length, global.min_word_length + floor(_roll))
+	var _text = select_word_of_length(_length)
 	return {
 		equation: _text,
 		answer: _text
@@ -156,7 +172,7 @@ function select_word_of_length(_length) {
 function generate_sequence_from_wave(_wave) {
 	var _keys = variable_struct_get_names(global.sequences)
 	var _max_index = min(array_length(_keys) - 1, ceil(_wave / global.wave_difficulty_step)) // this basically identifies the most challenging sequence we'll give
-	var _max_length = 5 + _max_index - 1
+	var _max_length = global.smallest_word_length + _max_index - 1
 	
 	var _selected_index = irandom(_max_index)
 	var _selected_key = _keys[_selected_index]

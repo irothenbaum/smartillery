@@ -55,7 +55,8 @@ function get_player_color(_player_id) {
 	if (!is_undefined(_ult)) {
 		return global.ultimate_colors[$ _ult]
 	}
-	return c_white
+	// no ultimate selected (e.g. Training mode): use the current mode's world color
+	return global.world_color
 }
 
 /**
