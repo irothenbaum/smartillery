@@ -1,3 +1,5 @@
+update_menu_item_flash()
+
 // bounds come from Draw GUI, so test against the GUI mouse (mouse_x/y are room coordinates, which the zoomed menu camera skews)
 var _clicked = mouse_check_button_pressed(mb_left)
 var _clicked_inside = _clicked && is_spot_in_bounds(device_mouse_x_to_gui(0), device_mouse_y_to_gui(0), bounds)

@@ -7,3 +7,4 @@ if (!variable_instance_exists(self, "align")) {
 	align = ALIGN_CENTER
 }
 bounds = undefined
+init_menu_item_flash()

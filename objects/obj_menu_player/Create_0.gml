@@ -116,6 +116,7 @@ function fire_at_menu_item() {
 	})
 	instance_create_layer(_hit.x, _hit.y, LAYER_FG_EFFECTS, obj_particle_effect, {effect: draw_particle_shockwave})
 	recoil_amount = max_recoil_amount
+	start_menu_item_flash(menu_item)
 	menu_item_hit = true
 	menu_trigger_timer = menu_trigger_delay
 }

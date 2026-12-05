@@ -7,6 +7,7 @@ if (!variable_instance_exists(self, "align")) {
 	align = ALIGN_CENTER
 }
 bounds = undefined
+init_menu_item_flash()
 
 // once this button starts a room transition, it strobes inverted (white box, black text) until the room changes
 strobing = false

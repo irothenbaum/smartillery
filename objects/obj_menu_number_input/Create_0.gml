@@ -39,3 +39,5 @@ function commit_edit() {
 on_click = function() {
 	begin_edit()
 }
+
+init_menu_item_flash()

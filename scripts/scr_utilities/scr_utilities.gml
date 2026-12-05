@@ -634,6 +634,38 @@ function activate_menu_item(_inst) {
 	}
 }
 
+// a menu item flashes inverted (white box, black text) when the main menu's turret shoots it, covering the short
+// delay before it triggers (see obj_menu_player's menu_trigger_delay). The init/update/is functions run in the
+// item's own scope (call them from its Create, Step, and Draw GUI)
+#macro MENU_FLASH_INTERVAL 0.06 // in seconds per flip
+#macro MENU_FLASH_DURATION 0.3 // in seconds
+
+function init_menu_item_flash() {
+	flash_elapsed = infinity // in seconds since the flash started (infinity = not flashing)
+}
+
+/**
+ * @param {Id.Instance} _inst -- an obj_menu_button, obj_menu_toggle, or obj_menu_number_input
+ */
+function start_menu_item_flash(_inst) {
+	if (instance_exists(_inst)) {
+		_inst.flash_elapsed = 0
+	}
+}
+
+function update_menu_item_flash() {
+	if (flash_elapsed < MENU_FLASH_DURATION) {
+		flash_elapsed += step_seconds()
+	}
+}
+
+/**
+ * @returns {Bool} whether the item should draw inverted right now
+ */
+function is_menu_item_flash_inverted() {
+	return flash_elapsed < MENU_FLASH_DURATION && (floor(flash_elapsed / MENU_FLASH_INTERVAL) mod 2) == 0
+}
+
 /**
  * Sets the game seed from what was typed in the menu's Seed box. All digits is used as the number itself ("1234"
  * is seed 1234); anything else is hashed (FNV-1a, 31-bit) so the same text always plays the same way.

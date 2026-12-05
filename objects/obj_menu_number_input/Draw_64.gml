@@ -11,5 +11,5 @@ if (editing) {
 	_message = label + ": " + string(get_value())
 }
 // filled while editing, to show it has the keyboard
-bounds = draw_menu_box(x, y, _message, align, min_box_width, editing)
+bounds = draw_menu_box(x, y, _message, align, min_box_width, editing, is_menu_item_flash_inverted())
 draw_set_alpha(1)
