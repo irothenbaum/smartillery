@@ -38,8 +38,13 @@ if (spawn_phase < total_spawn_phases) {
 			image_xscale = image_scale
 			image_yscale = image_scale
 		} else if (spawn_phase == 4) {
-			// Spawn animation complete - start missile delay
+			// Spawn animation complete - show the equation and start the missile delay
 			blackhole_radius = 0
+			enemy_generate_question(self)
+			if (!instance_exists(id)) {
+				// no unused answer was left, so enemy_generate_question destroyed us
+				exit
+			}
 			alarm[0] = missile_delay / slow_multiplier
 		}
 	}

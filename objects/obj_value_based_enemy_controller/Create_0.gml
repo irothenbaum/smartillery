@@ -35,6 +35,7 @@ ds_map_add(_enemy_levels_map, 0, obj_enemy_1)
 ds_map_add(_enemy_levels_map, 4, obj_enemy_2)
 ds_map_add(_enemy_levels_map, 8, obj_enemy_3)
 ds_map_add(_enemy_levels_map, 12, obj_enemy_4)
+ds_map_add(_enemy_levels_map, 16, obj_enemy_5)
 
 // The minimum value needed to spawn an enemy of this type
 _enemy_weights_map = ds_map_create()
@@ -42,6 +43,7 @@ ds_map_add(_enemy_weights_map, obj_enemy_1, 10)
 ds_map_add(_enemy_weights_map, obj_enemy_2, 20)
 ds_map_add(_enemy_weights_map, obj_enemy_3, 30)
 ds_map_add(_enemy_weights_map, obj_enemy_4, 40)
+ds_map_add(_enemy_weights_map, obj_enemy_5, 50)
 
 // Spawning slows down when the player falls behind: the value reservoir only refills while the enemies alive are
 // worth less than this fraction of max_value. At 1, a full reservoir's worth of enemies can be alive at once (e.g.

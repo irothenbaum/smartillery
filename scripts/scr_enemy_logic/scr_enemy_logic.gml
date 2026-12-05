@@ -154,6 +154,10 @@ function instance_draw_equation(_e) {
 		if (global.paused) {
 			return
 		}
+		// no equation yet (e.g. a silo still spawning): don't draw an empty box
+		if (equation == "") {
+			return
+		}
 		var _string = equation
 		if (!variable_instance_exists(id, "equation_angle")) {
 			equation_angle = undefined

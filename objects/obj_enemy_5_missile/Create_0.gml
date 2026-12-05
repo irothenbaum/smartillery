@@ -27,6 +27,12 @@ speed = 0.5
 acceleration = 0.02
 max_speed = 4
 
+// enemy_initialize (in event_inherited) destroys us when no unused answer is left, and its Destroy has already
+// run by now -- a trail created after that would never be cleaned up
+if (!instance_exists(id)) {
+	exit
+}
+
 // Create trail particle system
 var _trail = draw_missile_trail()
 trail_particle_system = _trail.system

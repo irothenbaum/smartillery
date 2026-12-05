@@ -7,11 +7,9 @@ if (spawn_phase < total_spawn_phases && blackhole_radius > 0) {
 // Only draw enemy sprite after we've finished spawning entirely
 if (spawn_phase >= total_spawn_phases) {
 	// Calculate how close we are to firing (0 = just reset, 1 = about to fire)
-	// alarm[0] returns -1 when not running, so treat that as 0 progress
-	var _alarm_remaining = max(0, alarm[0])
-	var _actual_delay = missile_delay / slow_multiplier
-	var _fire_progress = 1 - (_alarm_remaining / _actual_delay)
-	_fire_progress = clamp(_fire_progress, 0, 1)
+	// read through get_alarm_remaining_ratio: pausing turns alarm[0] off (-1), which read directly showed the
+	// silo fully charged for the whole pause
+	var _fire_progress = 1 - get_alarm_remaining_ratio(self, missile_delay / slow_multiplier)
 
 	// Calculate how many octagon sections to fill (0-8)
 	var _sections_filled = floor(_fire_progress * 8)
